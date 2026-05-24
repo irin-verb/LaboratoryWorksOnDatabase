@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lab2</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.0.0/css/bootstrap.min.css}" />
+</head>
+<body>
+
+<h2>Использование statement</h2>
+
+<h3>Самые активные кассиры</h3>
+<table class="table table-striped caption-top">
+    <thead>
+    <tr>
+        <th>Имя</th>
+        <th>Фамилия</th>
+        <th>Номер телефона</th>
+        <th>Количество заказов</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="i : ${cashiers}">
+        <td th:text="${i.name}">Имя</td>
+        <td th:text="${i.subname}">Фамилия</td>
+        <td th:text="${i.phoneNumber}">Номер телефона</td>
+        <td th:text="${i.orderCount}">Количество заказов</td>
+    </tr>
+    </tbody>
+</table>
+
+
+<h3>Меню ресторана</h3>
+<form method="post" th:action="@{/lab2/getMenu}">
+    <input id="id" placeholder="Введите номер ресторана" type="text" th:name="id"/>
+    <input type="submit" value="Подтвердить">
+</form>
+<table class="table table-striped caption-top">
+    <p th:text="'Меню ресторана по адресу: ' + ${address}"></p>
+    <thead>
+    <tr>
+        <th>Название изделия</th>
+        <th>Описание</th>
+        <th>Стоимость</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="i : ${menu}">
+        <td th:text="${i.name}">Название</td>
+        <td th:text="${i.description}">Описание</td>
+        <td th:text="${i.price}">Стоимость</td>
+    </tr>
+    </tbody>
+</table>
+
+
+<h3>Получить выручку ресторанов</h3>
+<form method="post" th:action="@{/lab2/getIncome}">
+
+    <input id="restId" placeholder="Введите номер ресторана" type="text" th:name="restId"/>
+    <input id="startDate"
+           type="date"
+           th:name="startDate"/>
+    <input id="endDate"
+           type="date"
+           th:name="endDate"/>
+    <input type="submit" value="Подтвердить">
+</form>
+<table class="table table-striped caption-top">
+    <thead>
+    <tr>
+        <th>Адрес ресторана</th>
+        <th>Выручка</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="i : ${restIncome}">
+        <td th:text="${i.address}">Адрес</td>
+        <td th:text="${i.income}">Выручка</td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

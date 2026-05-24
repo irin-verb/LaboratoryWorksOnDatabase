@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lab3</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.0.0/css/bootstrap.min.css}" />
+</head>
+<body>
+
+<h2>Работа с изделиями</h2>
+<h3>Полный список изделий</h3>
+<table class="table table-striped caption-top">
+    <thead>
+    <tr>
+        <th>Код изделия</th>
+        <th>Код категории</th>
+        <th>Название</th>
+        <th>Описание</th>
+        <th>Пищевая ценность</th>
+        <th>Текущая стоимость</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="product : ${products}">
+        <td th:text="${product.productId}">
+            Код изделия
+        </td>
+        <td th:text="${product.categoryId}">
+            Код категории
+        </td>
+        <td th:text="${product.name}">
+            Название
+        </td>
+        <td th:text="${product.description}">
+            Описание
+        </td>
+        <td th:text="${product.nutritionValue}">
+            Пищевая ценность
+        </td>
+        <td th:text="${product.currentPrice}">
+            Стоимость
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<h3>Изменение описания изделия</h3>
+<form method="post" th:action="@{/lab3/getProduct}">
+    <input
+            type="text"
+            name="productId"
+            placeholder="Введите номер изделия"
+    />
+    <input
+            type="submit"
+            value="Найти"
+    />
+</form>
+<br>
+<div th:if="${product != null}">
+    <form method="post" th:action="@{/lab3/updateProduct}">
+        <table class="table table-striped">
+            <thead>
+            <tr>
+                <th>Номер изделия</th>
+                <th>Название</th>
+                <th>Описание</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>
+                    <input type="hidden"
+                           name="productId"
+                           th:value="${product.productId}"/>
+
+                    <span th:text="${product.productId}"></span>
+                </td>
+                <td th:text="${product.name}">
+                    Название
+                </td>
+                <td>
+                    <textarea
+                            class="form-control"
+                            rows="4"
+                            name="description"
+                            th:text="${product.description}">
+                    </textarea>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <input type="submit" value="Изменить" class="btn btn-primary"/>
+
+    </form>
+</div>
+
+<h2>Работа с выручкой</h2>
+<h3>Выручка ресторанов за период</h3>
+<form method="post" th:action="@{/lab3/getIncome}">
+    <input id="startDate"
+           type="date"
+           th:name="startDate"/>
+    <input id="endDate"
+           type="date"
+           th:name="endDate"/>
+    <input type="submit" value="Подтвердить">
+</form>
+<table class="table table-striped caption-top">
+    <thead>
+    <tr>
+        <th>Адрес ресторана</th>
+        <th>Выручка</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="i : ${restIncome}">
+        <td th:text="${i.address}">Адрес</td>
+        <td th:text="${i.income}">Выручка</td>
+    </tr>
+    </tbody>
+</table>
+
+<h3>Процент выручки ресторана</h3>
+<form method="post" th:action="@{/lab3/getIncomePercent}">
+    <input
+            type="text"
+            name="restaurantId"
+            placeholder="Номер ресторана"
+    />
+    <input id="startDate1"
+           type="date"
+           th:name="startDate1"/>
+    <input id="endDate1"
+           type="date"
+           th:name="endDate1"/>
+    <input type="submit" value="Подтвердить"/>
+</form>
+<br>
+<div th:if="${incomePercent != null}">
+    <p>
+        Процент выручки ресторана
+        <b th:text="${incomePercent.restaurantId}"></b>
+        :
+        <b th:text="${incomePercent.percent}"></b> %
+    </p>
+</div>
+
+</body>
+</html>
